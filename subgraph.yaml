@@ -8,31 +8,56 @@ dataSources:
     name: Book
     network: base-sepolia
     source:
-      address: "0x694590c8b7804EbA2d4B78eF28afFEAf5f46EE74"
+      address: "0x13A26F06b417508051E920086f28b75F439886B2"
       abi: Book
-      startBlock: 30537405
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
       language: wasm/assemblyscript
       entities:
-        - Approval
-        - ApprovalForAll
-        - BatchMetadataUpdate
-        - MetadataUpdate
-        - Transfer
+        - Book
       abis:
         - name: Book
           file: ./abis/Book.json
       eventHandlers:
-        - event: Approval(indexed address,indexed address,indexed uint256)
-          handler: handleApproval
-        - event: ApprovalForAll(indexed address,indexed address,bool)
-          handler: handleApprovalForAll
-        - event: BatchMetadataUpdate(uint256,uint256)
-          handler: handleBatchMetadataUpdate
-        - event: MetadataUpdate(uint256)
-          handler: handleMetadataUpdate
-        - event: Transfer(indexed address,indexed address,indexed uint256)
-          handler: handleTransfer
+        - event: BookMinted(address,uint256,string)
+          handler: handleBookMinted
       file: ./src/book.ts
+  - kind: ethereum
+    name: Review
+    network: base-sepolia
+    source:
+      address: "0x73Dd60E76Dd4bd766cb69B22D3A65f5D21A28AC4"
+      abi: Review
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Review
+      abis:
+        - name: Review
+          file: ./abis/Review.json
+      eventHandlers:
+        - event: ReviewMinted(address,uint256,uint256,string)
+          handler: handleReviewMinted
+      file: ./src/review.ts
+  - kind: ethereum
+    name: Like
+    network: base-sepolia
+    source:
+      address: "0x52626A1F26E8aBAd5aD02011D5a228Cf86896074"
+      abi: Like
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Like
+      abis:
+        - name: Like
+          file: ./abis/Like.json
+      eventHandlers:
+        - event: LikeDistributed(address,uint256,uint256,uint256)
+          handler: handleLikeDistributed
+      file: ./src/like.ts

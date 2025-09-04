@@ -1,46 +1,37 @@
-type Approval @entity(immutable: true) {
-  id: Bytes!
-  owner: Bytes! # address
-  approved: Bytes! # address
-  tokenId: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Book @entity(immutable: true) {
+	id: ID! # bookId as string
+	bookId: BigInt! # uint256
+	owner: Bytes! # address
+	bookURI: String! # string
+	reviews: [Review!]! @derivedFrom(field: "book")
+	likes: [Like!]! @derivedFrom(field: "book")
+	blockNumber: BigInt!
+	blockTimestamp: BigInt!
+	transactionHash: Bytes!
 }
 
-type ApprovalForAll @entity(immutable: true) {
-  id: Bytes!
-  owner: Bytes! # address
-  operator: Bytes! # address
-  approved: Boolean! # bool
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Review @entity(immutable: true) {
+	id: ID! # reviewId as string
+	reviewId: BigInt! # uint256
+	book: Book! # relationship to Book via bookId
+	bookId: BigInt! # uint256 for direct access
+	owner: Bytes! # address
+	reviewURI: String! # string
+	likes: [Like!]! @derivedFrom(field: "review")
+	blockNumber: BigInt!
+	blockTimestamp: BigInt!
+	transactionHash: Bytes!
 }
 
-type BatchMetadataUpdate @entity(immutable: true) {
-  id: Bytes!
-  _fromTokenId: BigInt! # uint256
-  _toTokenId: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type MetadataUpdate @entity(immutable: true) {
-  id: Bytes!
-  _tokenId: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
-}
-
-type Transfer @entity(immutable: true) {
-  id: Bytes!
-  from: Bytes! # address
-  to: Bytes! # address
-  tokenId: BigInt! # uint256
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+type Like @entity(immutable: true) {
+	id: ID! # combination of from-bookId-reviewId-txHash for uniqueness
+	from: Bytes! # address
+	book: Book! # relationship to Book via bookId
+	review: Review! # relationship to Review via reviewId
+	bookId: BigInt! # uint256 for direct access
+	reviewId: BigInt! # uint256 for direct access
+	amount: BigInt! # uint256
+	blockNumber: BigInt!
+	blockTimestamp: BigInt!
+	transactionHash: Bytes!
 }
