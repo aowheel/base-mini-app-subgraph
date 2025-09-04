@@ -1,4 +1,5 @@
-import type { BookMinted as BookMintedEvent } from "../generated/Book/Book";
+// biome-ignore lint: AssemblyScript not support import type
+import { BookMinted as BookMintedEvent } from "../generated/Book/Book";
 import { Book } from "../generated/schema";
 
 export function handleBookMinted(event: BookMintedEvent): void {

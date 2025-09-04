@@ -1,4 +1,5 @@
-import type { ReviewMinted as ReviewMintedEvent } from "../generated/Review/Review";
+// biome-ignore lint: AssemblyScript not support import type
+import { ReviewMinted as ReviewMintedEvent } from "../generated/Review/Review";
 import { Review } from "../generated/schema";
 
 export function handleReviewMinted(event: ReviewMintedEvent): void {

@@ -1,4 +1,5 @@
-import type { LikeDistributed as LikeDistributedEvent } from "../generated/Like/Like";
+// biome-ignore lint: AssemblyScript not support import type
+import{ LikeDistributed as LikeDistributedEvent } from "../generated/Like/Like";
 import { Like } from "../generated/schema";
 
 export function handleLikeDistributed(event: LikeDistributedEvent): void {
