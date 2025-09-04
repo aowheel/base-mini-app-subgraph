@@ -10,6 +10,7 @@ dataSources:
     source:
       address: "0x13A26F06b417508051E920086f28b75F439886B2"
       abi: Book
+      startBlock: 30537405
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
@@ -29,6 +30,7 @@ dataSources:
     source:
       address: "0x73Dd60E76Dd4bd766cb69B22D3A65f5D21A28AC4"
       abi: Review
+      startBlock: 30537405
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
@@ -48,6 +50,7 @@ dataSources:
     source:
       address: "0x52626A1F26E8aBAd5aD02011D5a228Cf86896074"
       abi: Like
+      startBlock: 30537405
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
