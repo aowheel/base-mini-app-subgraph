@@ -1,0 +1,8 @@
+{
+  "base-sepolia": {
+    "Book": {
+      "address": "0x694590c8b7804EbA2d4B78eF28afFEAf5f46EE74",
+      "startBlock": 30537405
+    }
+  }
+}
